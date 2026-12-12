@@ -1,0 +1,35 @@
+﻿<Window x:Class="ShoeStore.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShoeStore"
+        mc:Ignorable="d"
+        Style="{StaticResource BaseWindowStyle}"
+        Title="Добавление / Редактирование заказа" Height="420" Width="450"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <StackPanel Margin="15">
+        <TextBlock Text="Артикул товара:"/>
+        <ComboBox x:Name="ProductComboBox" DisplayMemberPath="Article" SelectedValuePath="ProductID" Height="26" Margin="0,2,0,8"/>
+
+        <TextBlock Text="Количество:"/>
+        <TextBox x:Name="QuantityTextBox" Text="1" Height="26" Margin="0,2,0,8"/>
+
+        <TextBlock Text="Статус заказа:"/>
+        <ComboBox x:Name="StatusComboBox" DisplayMemberPath="StatusName" SelectedValuePath="StatusID" Height="26" Margin="0,2,0,8"/>
+
+        <TextBlock Text="Адрес пункта выдачи:"/>
+        <ComboBox x:Name="PickupComboBox" DisplayMemberPath="Address" SelectedValuePath="PickupPointID" Height="26" Margin="0,2,0,8"/>
+
+        <TextBlock Text="Дата заказа:"/>
+        <DatePicker x:Name="OrderDatePicker" Margin="0,2,0,8"/>
+
+        <TextBlock Text="Дата выдачи:"/>
+        <DatePicker x:Name="DeliveryDatePicker" Margin="0,2,0,15"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Click="SaveButton_Click" Margin="0,0,10,0"/>
+            <Button Content="Назад" Background="#7FFF00" Click="CancelButton_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

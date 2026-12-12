@@ -1,0 +1,67 @@
+﻿<Window x:Class="ShoeStore.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShoeStore"
+        mc:Ignorable="d"
+        Style="{StaticResource BaseWindowStyle}"
+        Title="Добавление / Редактирование товара" Height="800" Width="600"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <ScrollViewer Margin="15">
+        <StackPanel>
+            <StackPanel x:Name="IdPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                <TextBlock Text="ID товара:"/>
+                <TextBox x:Name="IdTextBox" IsReadOnly="True" Background="#EEEEEE" Height="26"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Border BorderBrush="Gray" BorderThickness="1" Width="150" Height="100">
+                    <Image x:Name="ProductImage" Stretch="Uniform"/>
+                </Border>
+                <Button Content="Выбрать фото" VerticalAlignment="Center" Margin="15,0,0,0" Click="SelectImage_Click"/>
+            </StackPanel>
+
+            <TextBlock Text="Артикул:"/>
+            <TextBox x:Name="ArticleTextBox" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Наименование товара:"/>
+            <TextBox x:Name="NameTextBox" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Категория товара:"/>
+            <ComboBox x:Name="CategoryComboBox" DisplayMemberPath="CategoryName" SelectedValuePath="CategoryID" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Производитель:"/>
+            <ComboBox x:Name="ManufacturerComboBox" DisplayMemberPath="ManufacturerName" SelectedValuePath="ManufacturerID" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Поставщик:"/>
+            <ComboBox x:Name="SupplierComboBox" DisplayMemberPath="SupplierName" SelectedValuePath="SupplierID" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Единица измерения:"/>
+            <TextBox x:Name="UnitTextBox" Text="шт." Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Размерный ряд (например, 36-41):"/>
+            <TextBox x:Name="SizeRangeTextBox" Text="36-41" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Доступный размер (например, 38):"/>
+            <TextBox x:Name="AvailableSizeTextBox" Text="38" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Цена (руб.):"/>
+            <TextBox x:Name="PriceTextBox" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Количество на складе:"/>
+            <TextBox x:Name="StockTextBox" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Действующая скидка (%):"/>
+            <TextBox x:Name="DiscountTextBox" Height="26" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Описание товара:"/>
+            <TextBox x:Name="DescriptionTextBox" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="0,2,0,15"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Сохранить" Click="SaveButton_Click" Margin="0,0,10,0"/>
+                <Button Content="Назад" Background="#7FFF00" Click="CancelButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
