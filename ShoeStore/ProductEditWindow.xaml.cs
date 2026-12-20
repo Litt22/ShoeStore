@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
+using WSUniversalLib;
 
 namespace ShoeStore
 {
@@ -112,6 +113,36 @@ namespace ShoeStore
             return newFileName;
         }
 
+        private void CalculateButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (CategoryComboBox.SelectedValue == null || SupplierComboBox.SelectedValue == null)
+            {
+                MessageBox.Show("Выберите категорию товара и поставщика для расчёта закупки.", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!int.TryParse(StockTextBox.Text, out int count) ||
+                !float.TryParse(PriceTextBox.Text.Replace('.', ','), out float price) ||
+                !float.TryParse(DiscountTextBox.Text.Replace('.', ','), out float discount))
+            {
+                MessageBox.Show("Проверьте корректность числовых полей: количество, цена и скидка.", "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            int categoryId = (int)CategoryComboBox.SelectedValue;
+            int supplierId = (int)SupplierComboBox.SelectedValue;
+
+            int orderVolume = Calculation.GetQuantityForOrder(categoryId, supplierId, count, price, discount);
+
+            if (orderVolume == -1)
+            {
+                MessageBox.Show("Расчёт невозможен: переданы некорректные параметры (количество и цена должны быть больше 0, скидка от 0 до 99%).", "Ошибка расчёта", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBox.Show($"Необходимый объём закупки с учётом страхового запаса: {orderVolume} усл. ед.", "Результат расчёта закупки", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             string article = ArticleTextBox.Text.Trim();
@@ -198,12 +229,10 @@ namespace ShoeStore
                 sizeEntry.AvailableSize = availSize;
                 sizeEntry.StockQuantity = stock;
             }
-
             Core.Context.SaveChanges();
             MessageBox.Show("Данные товара успешно сохранены.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
             this.Close();
         }
-
         private void CancelButton_Click(object sender, RoutedEventArgs e) => this.Close();
     }
 }

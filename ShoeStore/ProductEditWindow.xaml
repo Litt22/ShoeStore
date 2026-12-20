@@ -59,6 +59,7 @@
             <TextBox x:Name="DescriptionTextBox" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="0,2,0,15"/>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Рассчитать закупку" Click="CalculateButton_Click" Margin="0,0,10,0"/>
                 <Button Content="Сохранить" Click="SaveButton_Click" Margin="0,0,10,0"/>
                 <Button Content="Назад" Background="#7FFF00" Click="CancelButton_Click"/>
             </StackPanel>
